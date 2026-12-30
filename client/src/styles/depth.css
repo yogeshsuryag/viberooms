@@ -1,0 +1,200 @@
+/* Viberooms surface: softer dark theme, smooth gradients, restrained skeuomorphism on controls, tiles and the dock */
+
+/* ---------- softer charcoal/slate dark theme ---------- */
+:root:not([data-theme]),[data-theme="dark"]{
+  --surf:#26282e;
+  --bg:#26282e; --bg-2:#2b2d34; --side:#23252b;
+  --surface:#30333b; --surface-2:#393c45; --surface-3:#434750;
+  --ink:#eceef1; --ink-2:#c0c3cb; --ink-3:#9a9ea9;
+  --on-surface:#eceef1; --on-surface-2:#c0c3cb; --on-surface-3:#a3a7b1;
+  --line:rgba(236,238,241,.09); --line-2:rgba(236,238,241,.16);
+  --bezel:#1b1d22; --bezel-edge:#4a4e59; --chin:#22242a; --chin-ink:#e6e8ec; --stand:#3c404a;
+  --term-bg:#1a1c21; --term-ink:#d8dade; --term-dim:#8b8f99;
+  --shadow:0 14px 34px -18px rgba(0,0,0,.6);
+  --kbd-bg:#393c45;
+}
+
+/* ---------- smooth, low-contrast background gradients tinted by each palette ---------- */
+:root:not([data-theme]),[data-theme="dark"]{ --g-hi:rgba(255,255,255,.035); --g-lo:rgba(0,0,0,.10); --tint:rgba(120,140,190,.07); }
+[data-theme="night"]{ --g-hi:rgba(255,214,170,.04); --g-lo:rgba(0,0,0,.14); --tint:rgba(227,154,85,.08); }
+[data-theme="morning"]{ --g-hi:rgba(255,255,255,.45); --g-lo:rgba(150,110,60,.06); --tint:rgba(255,214,150,.30); }
+[data-theme="sage"]{ --g-hi:rgba(255,255,255,.45); --g-lo:rgba(50,80,40,.06); --tint:rgba(200,214,160,.35); }
+[data-theme="sunset"]{ --g-hi:rgba(255,226,196,.28); --g-lo:rgba(150,60,25,.10); --tint:rgba(255,190,140,.30); }
+
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(1100px 700px at 78% -10%, var(--tint), transparent 68%),
+    radial-gradient(900px 620px at -8% 108%, var(--tint), transparent 70%),
+    linear-gradient(165deg, var(--g-hi) 0%, transparent 45%, var(--g-lo) 100%);
+  background-attachment:fixed;
+}
+body::before{ background:radial-gradient(1000px 640px at 72% -6%, var(--glow), transparent 70%); opacity:.8; }
+
+/* ---------- skeuomorphic depth tokens ---------- */
+:root:not([data-theme]),[data-theme="dark"],[data-theme="night"]{
+  --sk-hi:rgba(255,255,255,.10); --sk-hi-2:rgba(255,255,255,.06); --sk-lo:rgba(0,0,0,.35);
+  --sk-drop:rgba(0,0,0,.45); --sk-inset:rgba(0,0,0,.38); --sk-edge:rgba(0,0,0,.45);
+}
+[data-theme="morning"],[data-theme="sage"]{
+  --sk-hi:rgba(255,255,255,.85); --sk-hi-2:rgba(255,255,255,.55); --sk-lo:rgba(80,55,30,.10);
+  --sk-drop:rgba(80,55,30,.22); --sk-inset:rgba(80,55,30,.16); --sk-edge:rgba(80,55,30,.16);
+}
+[data-theme="sunset"]{
+  --sk-hi:rgba(255,226,200,.16); --sk-hi-2:rgba(255,255,255,.55); --sk-lo:rgba(60,25,10,.18);
+  --sk-drop:rgba(90,35,15,.32); --sk-inset:rgba(60,25,10,.30); --sk-edge:rgba(60,25,10,.35);
+}
+
+/* raised buttons: top highlight, bottom edge, soft drop shadow */
+.btn:not(.ghost){
+  background-image:linear-gradient(180deg, var(--sk-hi-2) 0%, transparent 48%, var(--sk-lo) 100%);
+  box-shadow:inset 0 1px 0 var(--sk-hi), inset 0 -1px 0 var(--sk-lo), inset 0 0 0 1px var(--line), 0 1px 2px var(--sk-drop), 0 4px 10px -6px var(--sk-drop);
+}
+.btn.primary, .rc .join:not(.soft){
+  background-color:var(--accent);
+  background-image:linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #fff) 0%, var(--accent) 52%, color-mix(in srgb, var(--accent) 86%, #000) 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -1px 0 rgba(0,0,0,.22), 0 1px 2px var(--sk-drop), 0 6px 14px -7px color-mix(in srgb, var(--accent) 70%, transparent) !important;
+}
+.btn:not(.ghost):active, .cb:active{ transform:translateY(1px); box-shadow:inset 0 2px 4px var(--sk-inset), inset 0 0 0 1px var(--line); }
+
+/* inset inputs and search fields */
+.search, .input, .chat .inp, .sel, select, textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){
+  box-shadow:inset 0 2px 4px var(--sk-inset), inset 0 0 0 1px var(--line-2), 0 1px 0 var(--sk-hi-2);
+}
+.chat .inp input, .input input, .search input{ box-shadow:none; }
+
+/* tactile toggles */
+.tgl, .sw{
+  background-image:linear-gradient(180deg, rgba(0,0,0,.18), rgba(255,255,255,.05));
+  box-shadow:inset 0 2px 3px var(--sk-inset), inset 0 -1px 0 var(--sk-hi-2), inset 0 0 0 1px var(--sk-edge);
+}
+.tgl.on, .sw.on{ background-color:var(--accent); background-image:linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #000), color-mix(in srgb, var(--accent) 88%, #fff)); }
+.tgl::after, .sw::after{
+  background-color:#f4f1ec !important;
+  background-image:linear-gradient(180deg, #ffffff 0%, #e3dfd8 70%, #cfcac2 100%) !important;
+  box-shadow:0 1px 2px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.25), inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.12);
+}
+
+/* raised call dock and its buttons */
+body[data-nav="room"] .ctrls{
+  background-image:linear-gradient(180deg, var(--sk-hi-2) 0%, transparent 50%, var(--sk-lo) 100%);
+  box-shadow:inset 0 1px 0 var(--sk-hi), inset 0 -1px 0 var(--sk-lo), inset 0 0 0 1px var(--line), 0 2px 4px var(--sk-drop), 0 16px 32px -14px var(--sk-drop);
+}
+body[data-nav="room"] .ctrls .cb{
+  background-image:linear-gradient(180deg, var(--sk-hi-2) 0%, transparent 50%, var(--sk-lo) 100%);
+  box-shadow:inset 0 1px 0 var(--sk-hi), inset 0 -1px 0 var(--sk-lo), inset 0 0 0 1px var(--line), 0 1px 2px var(--sk-drop), 0 3px 6px -3px var(--sk-drop);
+}
+body[data-nav="room"] .ctrls .cb.on{ box-shadow:inset 0 2px 4px var(--sk-inset), inset 0 0 0 1px var(--accent); background-image:none; }
+body[data-nav="room"] .ctrls .cb.leave{
+  background-image:linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent) 55%, color-mix(in srgb, var(--accent) 86%, #000));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(0,0,0,.22), 0 2px 4px var(--sk-drop);
+}
+
+/* small raised chips, pills, keyboard keys */
+.pill, .chip, .fchip, kbd, .k{
+  box-shadow:inset 0 1px 0 var(--sk-hi-2), inset 0 -1px 0 var(--sk-lo), inset 0 0 0 1px var(--line-2), 0 1px 1px var(--sk-drop);
+}
+
+body{ background-color:var(--surf); }
+.main{ background-color:transparent !important; }
+.side{
+  background-color:var(--surf) !important;
+  background-image:linear-gradient(180deg, var(--g-hi), transparent 45%, var(--g-lo)) !important;
+}
+[data-theme="dark"] .side{ background-color:#23252b !important; }
+
+/* search in the sidebar stays inset */
+.search{ background-image:linear-gradient(180deg, rgba(0,0,0,.10), transparent 60%) !important; }
+
+/* monitor bezels: keep the dimensional v5 bezel, lift the near-black dark one to slate */
+[data-theme="dark"] .mon .bz{ background:linear-gradient(180deg,#4a4e59 0%,#34373f 14%,#272a31 55%,#1d1f25 100%) !important; }
+
+/* settings: dark theme preview matches the softer charcoal */
+body[data-nav="settings"] .pv.dark{ background:linear-gradient(160deg, #2a2c33, #23252b); }
+body[data-nav="settings"] .pv.dark .sb{ background:#23252b; }
+body[data-nav="settings"] .pv.dark .mn, body[data-nav="settings"] .pv.dark .mn2{ background:#434750; border-color:#1b1d22; }
+body[data-nav="settings"] .pv.dark .pn{ background:#30333b; }
+
+/* ---------- normal video tiles: no monitor bezel, chin, stand, LED or glass sheen ---------- */
+.mon .bz, .tv .bz, .player .mon .bz, .preview .bz,
+.rc .prev .mon .bz, .cont .prev .mon .bz, .qn .th .mon .bz,
+body[data-nav="room"] .nextpg .strip .mon .bz{
+  position:relative !important;
+  padding:0 !important;
+  border-radius:14px !important;
+  background:#15171b !important;
+  background-image:none !important;
+  overflow:hidden;
+  box-shadow:0 0 0 1px var(--line-2), 0 6px 16px -10px rgba(0,0,0,.45) !important;
+}
+.rc .prev .mon .bz, .cont .prev .mon .bz, .qn .th .mon .bz{ border-radius:6px !important; }
+body[data-nav="room"] .nextpg .strip .mon .bz{ border-radius:10px !important; }
+.player .mon .bz, .tv .bz, .preview .bz{ border-radius:16px !important; }
+
+.mon .bz{ display:flex; flex-direction:column; }
+.mon .scr{
+  border-radius:0 !important;
+  box-shadow:none !important;
+  flex:1 1 auto;
+  min-height:0;
+}
+.mon .scr::after, .mon .scr::before{ content:none !important; display:none !important; }
+
+/* name + project as a subtle overlay at the bottom of the tile */
+.mon .chin{
+  position:absolute !important;
+  left:0; right:0; bottom:0;
+  z-index:5;
+  height:auto !important;
+  min-height:0;
+  padding:22px 10px 8px !important;
+  gap:6px;
+  align-items:flex-end;
+  color:#fff !important;
+  font-size:12px;
+  background:linear-gradient(180deg, rgba(8,9,12,0) 0%, rgba(8,9,12,.55) 45%, rgba(8,9,12,.78) 100%);
+  pointer-events:none;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+.mon .chin .led{ display:none !important; }
+.mon .chin .nm{ color:#fff !important; font-weight:600; }
+.mon .chin .you{ color:#ffd2a1 !important; }
+.mon .chin .rt{ color:rgba(255,255,255,.86) !important; }
+.mon .chin:empty, .chin:not(:has(.nm)){ display:none !important; }
+.rc .prev .mon .chin, .cont .prev .mon .chin{ display:none !important; }
+
+/* small tiles: compact overlay */
+.rc .prev .mon .chin, body[data-nav="room"] .nextpg .strip .mon .chin, .ml .mon .chin,
+body[data-nav="party"] .parts .mon .chin{
+  padding:14px 6px 5px !important;
+  font-size:10.5px;
+}
+body[data-nav="room"] .nextpg .strip .mon .chin .rt, .ml .mon .chin .rt{ display:none; }
+
+/* badges that sat at the bottom move up so the overlay stays readable */
+.mon .scr .muted{ bottom:auto !important; top:7px; right:7px; z-index:6; }
+.scr .vw{ bottom:auto !important; top:8px; left:auto !important; right:8px; z-index:3; }
+.scr .dur{ z-index:3; }
+
+/* talking / selected tile: simple accent ring */
+.mon.talk .bz, .mon.sel .bz, .mon.selected .bz{
+  box-shadow:0 0 0 2.5px var(--accent), 0 6px 16px -10px rgba(0,0,0,.45) !important;
+}
+
+/* classic room grid: stretch tiles so the 4x4 grid keeps filling the stage */
+body[data-nav="room"] .grid{ flex:1 1 auto; min-height:0; grid-template-rows:repeat(4, minmax(0,1fr)); }
+body[data-nav="room"] .grid > .mon{ min-height:0; height:100%; }
+body[data-nav="room"] .grid > .mon > .bz{ height:100%; width:100%; }
+body[data-nav="room"] .grid > .mon .scr{ aspect-ratio:auto; height:auto; }
+body[data-nav="room"] .grid.one-on-one{ grid-template-rows:minmax(0,1fr); }
+
+/* settings theme previews: plain rounded tiles instead of framed monitors */
+body[data-nav="settings"] .th .pv .mn, body[data-nav="settings"] .th .pv .mn2{
+  border:0 !important;
+  border-radius:5px;
+  box-shadow:none !important;
+}
+
+/* profile header class .ph collides with tile photo class: keep tile photos edge to edge */
+.mon .scr img.ph{ padding:0 !important; margin:0 !important; display:block; }

@@ -1,0 +1,88 @@
+/* Version B: app-v2 palettes on the app-v5 full-surface layout */
+:root,[data-theme="dark"]{--surf:#0f0f11;--hair:rgba(236,236,238,.08);--hair2:rgba(236,236,238,.15)}
+[data-theme="night"]{--surf:#1b1612;--hair:rgba(242,231,216,.09);--hair2:rgba(242,231,216,.16)}
+[data-theme="morning"]{--surf:#f6efe3;--hair:rgba(61,47,36,.10);--hair2:rgba(61,47,36,.18)}
+[data-theme="sage"]{--surf:#e9ecdf;--hair:rgba(44,53,41,.11);--hair2:rgba(44,53,41,.2)}
+
+/* sunset: peach page, dark brown sidebar; page text uses the app-v2 dark ink */
+[data-theme="sunset"]{
+  --surf:#f2b48c; --hair:rgba(61,31,18,.14); --hair2:rgba(61,31,18,.24);
+  --ink:#3d1f12; --ink-2:#5e3622; --ink-3:#7d4c34;
+  --line:rgba(61,31,18,.14); --line-2:rgba(61,31,18,.24);
+  --bg:#f2b48c; --bg-2:#eaa77c; --surface-2:#5e3826; --surface-3:#6b4230; --kbd-bg:#5e3826;
+}
+[data-theme="sunset"] body,[data-theme="sunset"] .main,[data-theme="sunset"] .top{color:var(--ink)}
+[data-theme="sunset"] .top .sub,[data-theme="sunset"] .roommeta{color:var(--ink-3)}
+[data-theme="sunset"] .side{
+  background:#3f2418!important; color:var(--on-surface);
+  --ink:var(--on-surface); --ink-2:var(--on-surface-2); --ink-3:var(--on-surface-3);
+  --hair:rgba(251,232,214,.12); --hair2:rgba(251,232,214,.2);
+  --line:rgba(251,232,214,.10); --line-2:rgba(251,232,214,.18);
+  --surface-2:#563324; --kbd-bg:#563324;
+  border-right-color:rgba(61,31,18,.3);
+}
+
+/* sunset contrast: flat sections sit on the peach page, so text that assumed a dark panel uses the dark ink */
+[data-theme="sunset"] .main{
+  --on-surface:#3d1f12; --on-surface-2:#5e3622; --on-surface-3:#6e422c;
+  color:#3d1f12;
+}
+/* ...except inside regions that stay dark brown */
+[data-theme="sunset"] .main :is(.btn, .pills, .seg, .tabs, .tag, .fchip, .more-n, .ctrls, .cb, .join.soft, .share, .ags span, .stk span, .react span, .snav a.on, .sel, .chat .inp, .room-chat-drawer, .modal-card, .input, .msg .tx, .room-chat-msg .b, input, select, textarea, [style*="--surface"]),
+[data-theme="sunset"] .main :is(.btn, .pills, .seg, .tabs, .tag, .fchip, .more-n, .ctrls, .cb, .join.soft, .share, .ags span, .stk span, .react span, .snav a.on, .sel, .chat .inp, .room-chat-drawer, .modal-card, .input, .msg .tx, .room-chat-msg .b, [style*="--surface"]) *{
+  --on-surface:#fbe8d6; --on-surface-2:#e6c3a8; --on-surface-3:#c9a085;
+  --ink:#fbe8d6; --ink-2:#e6c3a8; --ink-3:#c9a085;
+}
+[data-theme="sunset"] .main :is(.btn, .pill, .tag, .fchip, .more-n, .join.soft, .share, .ags span, .stk span, .react span, .snav a.on, .sel, .msg .tx, .room-chat-msg .b, [style*="--surface"]){
+  color:#fbe8d6;
+}
+[data-theme="sunset"] .main :is(input, select, textarea){ color:#fbe8d6; }
+[data-theme="sunset"] .main :is(input, textarea)::placeholder{ color:#c9a085; }
+[data-theme="sunset"] .main .btn.primary{ color:var(--accent-ink); }
+[data-theme="sunset"] .main .btn.ghost{ background:transparent; color:#5e3622; }
+[data-theme="sunset"] .main .pill{ color:#e6c3a8; }
+[data-theme="sunset"] .main .pill.on{ color:#fbe8d6; }
+[data-theme="sunset"] .main .fchip.on{ color:var(--accent); background:rgba(196,71,42,.14); }
+[data-theme="sunset"] .main .cb{ color:#fbe8d6; }
+[data-theme="sunset"] .main .cb.off{ color:var(--live); }
+[data-theme="sunset"] .main .cb.leave{ color:#fff; }
+[data-theme="sunset"] .main .nextpg .strip .more,
+[data-theme="sunset"] .main .nextpg .strip .more b,
+[data-theme="sunset"] .main .nextpg .strip .more small{ color:#fbe8d6; }
+[data-theme="sunset"] .main kbd,[data-theme="sunset"] .main .k{ color:#e6c3a8; }
+
+/* sunset contrast: accent and ok text get darker on the peach page and lighter on dark brown */
+[data-theme="sunset"]{
+  --accent-on-peach:#8a2c16; --ok-on-peach:#34501f;
+  --accent-on-brown:#f3bd8e; --ok-on-brown:#bfe0a0;
+}
+[data-theme="sunset"] .main :is(
+  [style*="color: var(--accent)"], [style*="color:var(--accent)"],
+  .you, .open, .rk, .tm, .ph, .add, .srt, .yt, .v, .now, .when span, .mv, .star, .streak svg
+){ color: var(--accent-on-peach) !important; }
+[data-theme="sunset"] .main :is([style*="color: var(--ok)"], [style*="color:var(--ok)"], .kpi small em, .mv.up, .big span){ color: var(--ok-on-peach) !important; }
+[data-theme="sunset"] .main .fchip.on{ color: var(--accent-on-peach); }
+
+/* dark brown regions: sidebar and dark controls/bubbles inside the page */
+[data-theme="sunset"] .side :is(.t, .inroom .t){ color: var(--accent-on-brown) !important; }
+[data-theme="sunset"] .main :is(.btn, .pills, .seg, .tabs, .tag, .fchip, .more-n, .ctrls, .cb, .join.soft, .share, .ags span, .stk span, .react span, .snav a.on, .sel, .chat .inp, .room-chat-drawer, .modal-card, .input, .msg .tx, .room-chat-msg .b, [style*="--surface"]):is(
+  [style*="color: var(--accent)"], [style*="color:var(--accent)"],
+  .you, .open, .rk, .tm, .ph, .add, .srt, .yt, .v, .now, .when span, .star, .host
+),
+[data-theme="sunset"] .main :is(.btn, .pills, .seg, .tabs, .tag, .fchip, .more-n, .ctrls, .cb, .join.soft, .share, .ags span, .stk span, .react span, .snav a.on, .sel, .chat .inp, .room-chat-drawer, .modal-card, .input, .msg .tx, .room-chat-msg .b, [style*="--surface"]) :is(
+  [style*="color: var(--accent)"], [style*="color:var(--accent)"],
+  .you, .open, .rk, .tm, .ph, .add, .srt, .yt, .v, .now, .host, .star
+){ color: var(--accent-on-brown) !important; }
+[data-theme="sunset"] .main :is(.tag, .msg .tx, .room-chat-msg .b, .modal-card) :is([style*="color: var(--ok)"], [style*="color:var(--ok)"]){ color: var(--ok-on-brown) !important; }
+
+/* room focus status sits on the peach page */
+body[data-nav="room"][data-theme="sunset"] .main .timer .st, [data-theme="sunset"] body[data-nav="room"] .main .timer .st{ color: var(--accent-on-peach) !important; }
+
+/* ink brand icons (v0, Cursor, Next.js...) are drawn light for dark panels; on the peach page keep them dark */
+[data-theme="sunset"] .main .ic.ink{ filter: none; }
+[data-theme="sunset"] .main :is(.btn, .pill, .tag, .fchip, .cb, .sel, .snav a.on, .modal-card, .room-chat-drawer, .on-dark) .ic.ink{ filter: brightness(0) invert(.92); }
+
+/* overlays on video/code stay light */
+[data-theme="sunset"] .main .scr [style*="var(--ok)"],
+[data-theme="sunset"] .main .vw, [data-theme="sunset"] .main .vw *{ color: #f3d3ba !important; }
+[data-theme="sunset"] .main .code .bar span{ color: #d9b89e; }

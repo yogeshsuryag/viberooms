@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viberooms</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("viberooms-theme");
+          if (t && ["dark", "night", "morning", "sunset", "sage"].indexOf(t) !== -1) {
+            document.documentElement.dataset.theme = t;
+          }
+          if (localStorage.getItem("viberooms-reduce-motion") === "1") {
+            document.documentElement.dataset.reduceMotion = "1";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
